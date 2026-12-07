@@ -1,0 +1,15 @@
+# Python packages for the ML beta capstone.
+# Install into the project's virtual environment with:
+#   .venv/bin/python -m pip install -r requirements.txt
+# Exact installed versions are recorded in requirements-lock.txt (pip freeze),
+# so the Colab notebook can reproduce the same setup.
+
+pandas        # tables (DataFrames): loading, merging, reshaping data
+numpy         # fast numerical arrays and maths
+pyarrow       # reads/writes parquet files (our raw data format in data/raw)
+wrds          # official WRDS client: connects to the WRDS database
+scikit-learn  # LM, ElasticNet, RandomForest, MLP neural net, metrics
+lightgbm      # gradient-boosted trees (the paper's GBRT model)
+statsmodels   # OLS regressions, Newey-West standard errors, DM tests
+matplotlib    # charts and figures for the report
+shap          # SHAP values: which predictors drive the ML forecasts

@@ -1,0 +1,31 @@
+# WRDS data must never be committed (licence terms)
+data/
+*.parquet
+*.csv
+# ...except the result tables and documentation tables (aggregates only, no stock-level data)
+!results/**/*.csv
+!docs/*.csv
+
+# Virtual environment (rebuilt from requirements.txt)
+.venv/
+
+# Credentials, just in case one ever ends up in this folder
+.pgpass
+*.pgpass
+.env
+
+# Course and paper PDFs stay private
+references/
+reference/
+
+# Python and macOS clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Run logs
+logs/
+
+# Local test copies of the notebook
+_work/
