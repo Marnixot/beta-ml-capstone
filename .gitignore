@@ -29,3 +29,7 @@ logs/
 
 # Local test copies of the notebook
 _work/
+
+# Instructions for the AI assistant (kept local)
+CLAUDE.md
+.claude/
