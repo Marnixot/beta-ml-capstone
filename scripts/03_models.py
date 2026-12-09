@@ -49,6 +49,7 @@ TARGET_CLIP = (0.005, 0.995)   # clip extreme target betas, training data only
 # characteristics. Actual values keep the level of beta (e.g. all betas rising
 # in a crisis), which ranks throw away. See docs/deviations.md.
 RAW_BETAS = True
+CLIP_INPUTS = True     # False only with --no-clip (first-run specification, deviation 18)
 BETA_COLS = ["OLS_3M_D", "OLS_1Y_D", "OLS_5Y_M"]
 
 # Hyperparameter grids, tried on the validation year.
@@ -154,6 +155,8 @@ def clip_inputs(Xs, rows):
     unaffected: values beyond the training range already fall in the same leaf.
     See docs/deviations.md, item 18.
     """
+    if not CLIP_INPUTS:                                         # --no-clip: first-run version
+        return Xs
     cont = [c for c in Xs.columns if not c.startswith("IND_")]   # non-dummy inputs
     out = Xs.copy()
     out[cont] = Xs[cont].clip(Xs.loc[rows, cont].min(), Xs.loc[rows, cont].max(), axis=1)
@@ -218,7 +221,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default="LM,ELANET,GBRT,NN1,RF")
     ap.add_argument("--years", nargs=2, type=int, default=[1980, 2024])
+    # --no-clip re-creates the first-run forecasts without input clipping (Annex B of
+    # the report, deviation 18) in separate folders, so the official results stay untouched.
+    ap.add_argument("--no-clip", action="store_true")
     args = ap.parse_args()
+    if args.no_clip:
+        CLIP_INPUTS = False
+        PRED_DIR = ROOT / "data" / "predictions_v1_noclip"
+        HP_LOG = ROOT / "docs" / "hyperparameters_v1_noclip.csv"
 
     p, X = load_panel()
     for name in args.models.split(","):

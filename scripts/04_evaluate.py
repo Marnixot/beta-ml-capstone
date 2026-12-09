@@ -36,7 +36,7 @@ BENCH = ["OLS_5Y_M", "OLS_1Y_D", "EWMA", "VASICEK"]
 ML = ["LM", "ELANET", "RF", "GBRT", "NN1"]
 MODELS = BENCH + ML
 PERIODS = {"1980-2024": (1980, 2024), "1980-2019 (paper)": (1980, 2019),
-           "2020-2024 (post-publication)": (2020, 2024),
+           "2020-2024 (post-sample)": (2020, 2024),
            "2008": (2008, 2008), "2020": (2020, 2020), "2022": (2022, 2022)}
 
 # Reference colours (validated categorical palette, light mode) and text inks.
@@ -113,7 +113,7 @@ def main():
     # ---- Table 3: Diebold-Mariano tests (ML vs each benchmark) -------------
     rows = []
     for name, yrs in [("1980-2024", (1980, 2024)), ("1980-2019 (paper)", (1980, 2019)),
-                      ("2020-2024 (post-publication)", (2020, 2024))]:
+                      ("2020-2024 (post-sample)", (2020, 2024))]:
         Lp = L[in_period(L.index, yrs)]
         for ml in ML:
             for b in BENCH:
@@ -145,7 +145,7 @@ def main():
         ax.plot(yearly.index, yearly[m], color=COLORS[m], lw=2 if m != "OLS_1Y_D" else 1.5,
                 ls="--" if m == "OLS_1Y_D" else "-", label=m)
     ax.axvspan(2019.5, 2024.5, color="#000000", alpha=0.05, lw=0)
-    ax.text(2022, ax.get_ylim()[1] * 0.95, "post-publication", ha="center", va="top", color=INK2, fontsize=8)
+    ax.text(2022, ax.get_ylim()[1] * 0.95, "post-sample", ha="center", va="top", color=INK2, fontsize=8)
     style(ax, "Value-weighted MSE of beta forecasts by forecast year (%)", "forecast year", "VW-MSE (%)")
     ax.legend(frameon=False, fontsize=8, ncol=5, loc="upper left", labelcolor=INK)
     fig.tight_layout()

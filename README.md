@@ -4,7 +4,7 @@
 
 Capstone project, AI for Finance (IE Master in Finance), Marnix Otto.
 Replication of Drobetz, Hollstein, Otto & Prokopczuk (2025), "Estimating Stock Market Betas via Machine Learning",
-*JFQA* 60(3), on US stocks, with a post-publication test on 2020–2024.
+*JFQA* 60(3), on US stocks, with an out-of-sample extension to 2020–2024 (after the paper's sample).
 
 ## How to reproduce the results
 Open **`capstone.ipynb`** in Google Colab (the "Open in Colab" link) and choose **Runtime → Run all**.
@@ -12,8 +12,8 @@ The notebook downloads this repository by itself.
 
 **Data.** The raw data come from WRDS (CRSP CIZ and Compustat) under a licence that does not allow publishing them,
 so `data/` is not in this repository. The notebook has three options (`DATA` setting):
-- `none`: shows every saved table and figure of the report (stored in `results/`). Works for anyone.
-- `drive`: recomputes the results from the author's private data folder on Google Drive (available on request for grading).
+- `none` (default): shows every saved table and figure of the report (stored in `results/`). Works for anyone and recomputes nothing.
+- `drive`: set by hand; recomputes the results from the author's private data folder on Google Drive (available on request for grading).
 - `wrds`: downloads all data with your own WRDS login (`scripts/01_data.py`), then runs the whole pipeline.
 
 With data available, `MODE` sets how much is recomputed:

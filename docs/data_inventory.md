@@ -18,7 +18,7 @@ The raw script output is in `docs/data_inventory_raw.md`.
 
 **Key implication.** CRSP data currently end on **2025-12-31**. Since the target is beta over the next
 12 months, the last forecast whose outcome is fully observed is made at the end of **December 2024**.
-The post-publication test (2021 onwards) therefore covers forecasts made in 2021–2024.
+The post-sample test therefore covers forecasts made in 2020–2024 (the paper's last forecasts are from Dec 2019).
 
 ## What each table contains
 
